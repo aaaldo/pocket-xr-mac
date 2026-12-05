@@ -330,12 +330,14 @@ private func capabilityChecks() {
     check(air2?.family == .air && air2?.hidImu == true, "the Air 2 tracks over USB HID")
     check(air2?.steadyCapable == false && air2?.sixDofCapable == false && air2?.controlLink == false, "the Air has no Steady mode and no control link")
     check(air2?.trackingOnMac == false, "HID tracking is the app's choice, not on by itself")
+    check(air2?.hidTrackingWithoutSwitch == false, "the Air still needs the experimental USB HID switch")
     check(air2.map { $0.axes == .aura } ?? false, "the Air's samples are in head axes")
     let helen: Glasses? = found(0x043F, classes: [0x03])
     check(helen?.family == .air && helen?.hidImu == false, "an Air family model with no known stream is not read")
 
     let beast: Glasses? = found(Glasses.vitureBeast, classes: [0x03], vendor: Glasses.viture)
     check(beast?.family == .viture && beast?.hidImu == true && beast?.steadyCapable == false, "the VITURE Beast: USB HID, no Steady mode")
+    check(beast?.hidTrackingWithoutSwitch == false, "the Beast still needs the experimental USB HID switch")
     check(beast.map { $0.axes == .one } ?? false, "the Beast sends x right, y down, z front")
     // The Beast also comes as 0x1201 (a tester's, November 2026): the same rules, and it is preferred to a second VITURE id.
     let beast1201: Glasses? = found(Glasses.vitureBeast1201, classes: [0x03], vendor: Glasses.viture)
@@ -345,6 +347,7 @@ private func capabilityChecks() {
     let pro2: Glasses? = found(Glasses.viturePro2, classes: [0x03], vendor: Glasses.viture)
     check(pro2?.name == "VITURE Pro 2" && pro2?.family == .viture && pro2?.isVitureGen2 == true, "the VITURE Pro 2 is found as a second generation VITURE")
     check(pro2?.isBeast == false && pro2?.hidImu == true && pro2?.steadyCapable == false, "the Pro 2 is not a Beast, reads over USB HID, and has no Steady mode")
+    check(pro2?.hidTrackingWithoutSwitch == true, "the Pro 2 starts USB HID head tracking without the experimental switch")
     check(pro2.map { $0.axes == .viturePro2 } ?? false, "the Pro 2 starts with x left, y back, z up; Motion sensor settings can map it")
     check(pro2?.key == "35CA:1301", "the Pro 2's settings key is its USB ids")
     check(VitureImuProtocol.imuInterface(Glasses.viturePro2) == 0, "the Pro 2's motion is on HID interface 0")
@@ -364,6 +367,7 @@ private func capabilityChecks() {
     check(Glasses.isBeastProduct(0x1211) && Glasses.isBeastProduct(0x1201) && !Glasses.isBeastProduct(0x1301) && !Glasses.isBeastProduct(Glasses.vitureMicrophone), "the Beast's ids are 0x1211 and 0x1201")
     let viture: Glasses? = found(0x9999, classes: [0x03], vendor: Glasses.viture)
     check(viture?.hidImu == true && (viture.map { $0.axes == .aura } ?? false), "other VITURE glasses: as the sensor sends")
+    check(viture?.hidTrackingWithoutSwitch == false, "other VITURE glasses still need the experimental USB HID switch")
 
     // Other XREAL glasses with a network interface are taken as One family for tracking, but get no settings sent.
     let unknown: Glasses? = found(0x0499)

@@ -168,14 +168,15 @@ To see every tour step and settings pane as pictures, without glasses:
 | XREAL 1S | A user's report (M4 Pro MacBook Pro, Nov 2026): works, three screens; head tracking not said | Written, not reported |
 | XREAL One, One Pro, One Pro+ | Written, not tried on a Mac | Written, not tried on a Mac |
 | XREAL Air, Air 2, Air 2 Pro, Air 2 Ultra, VITURE | Experimental switch in Settings, not tried on a Mac by the project | From the glasses' own menu |
-| VITURE Pro 2 | Experimental switch in Settings, its own protocol on HID interface 0, untested on a Mac; axes and sensitivity under Motion sensor | From the glasses' own menu |
+| VITURE Pro 2 | Works on a Mac: 3D and head tracking, no experimental switch; axes and sensitivity under Motion sensor | From the glasses' own menu |
 | VITURE Pro XR, Pro, Luma, Luma Pro, Luma XR (first generation) | Experimental switch in Settings, their own protocol (0.5.16), untested on a Mac | From the glasses' own menu |
 | XBX A01, XBX A01+ | Experimental switch in Settings (the Air's stream on HID interface 1), untested | From the glasses' own menu |
 
-USB HID head tracking (the Air family, the XBX and VITURE) is off until **Head tracking for XREAL Air and VITURE
-(USB HID)** is turned on in Settings. macOS may also want Pocket XR allowed under Privacy & Security, **Input
-Monitoring**. If no head tracking comes, the glasses report (control panel) says why: the HID device it looked for,
-whether it opened, whether the start was taken, and Input Monitoring.
+USB HID head tracking for the XREAL Air family, the XBX and VITURE models other than the Pro 2 is off until **Head
+tracking for XREAL Air and other VITURE models (USB HID)** is turned on in Settings. The VITURE Pro 2 starts its own
+head tracking, so that switch does not apply to it. macOS may also want Pocket XR allowed under Privacy & Security,
+**Input Monitoring**. If no head tracking comes, the glasses report (control panel) says why: the HID device it looked
+for, whether it opened, whether the start was taken, and Input Monitoring.
 
 The automatic sensor axes are x right, y up, z back for the Aura, x left, y back, z up for the VITURE Pro 2, and
 x right, y down, z front for the One family and the VITURE Beast. If a model reports another layout, Settings, Glasses,

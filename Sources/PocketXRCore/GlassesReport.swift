@@ -75,7 +75,11 @@ public enum GlassesReport {
                              : "XREAL Eye: not seen (no camera on the glasses' USB), so Steady mode in 6DoF is not offered")
         }
         if g.family != .aura {
-            out.append("Note: only the XREAL Aura has been run with Pocket XR on a Mac; this model is untested here.")
+            if g.hidTrackingWithoutSwitch {
+                out.append("Note: the VITURE Pro 2 has been run with Pocket XR on a Mac.")
+            } else {
+                out.append("Note: only the XREAL Aura has been run with Pocket XR on a Mac; this model is untested here.")
+            }
         }
         return out
     }

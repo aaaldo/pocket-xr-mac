@@ -100,9 +100,13 @@ public struct Glasses: Equatable, Sendable {
     /// The settings key for this model: vendor and product as four hex digits, such as "35CA:1301".
     public var key: String { String(format: "%04X:%04X", vendor, product) }
 
-    /// Head tracking the Mac app reads without asking: the network stream. The Air family and VITURE (USB HID, [hidImu])
-    /// are read only when the app's own setting says so, as they are untested on a Mac.
+    /// Head tracking the Mac app reads without asking: the network stream. HID models use [hidTrackingWithoutSwitch]
+    /// or the experimental USB HID switch in Settings.
     public var trackingOnMac: Bool { networkImu }
+
+    /// Head tracking over USB HID that starts with the glasses, not behind the experimental switch. The VITURE Pro 2
+    /// has been run on a Mac; other Air and VITURE models still need the switch.
+    public var hidTrackingWithoutSwitch: Bool { family == .viture && product == Self.viturePro2 }
 
     /// A One family model Pocket XR knows by its USB product id (not other XREAL glasses merely taken as One family).
     public var knownOne: Bool { family == .one && Self.oneFamily[product] != nil }

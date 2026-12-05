@@ -635,11 +635,12 @@ struct SettingsGlassesPane: View {
     }
 
     private var experimentalCard: some View {
-        SettingsCard("Experimental") {
+        SettingsCard("USB HID") {
             SettingsToggleRow(
-                "Head tracking for XREAL Air and VITURE (USB HID)",
-                note: "Untested on a Mac for most Air and VITURE models; the VITURE Pro 2 uses this reader too. macOS may ask you to allow Input Monitoring.",
-                isOn: $store.s.hidTracking
+                "Head tracking for XREAL Air and other VITURE models (USB HID)",
+                note: "The VITURE Pro 2 starts head tracking by itself. This switch is for the XREAL Air family and other VITURE models, which are untested on a Mac. macOS may ask you to allow Input Monitoring.",
+                isOn: $store.s.hidTracking,
+                enabled: !state.glassesHidWithoutSwitch
             )
         }
     }
@@ -823,11 +824,11 @@ struct SettingsSupportCard: View {
                 SettingsChip("Not tried yet")
             }
             SettingsDivider()
-            SettingsRow("VITURE Pro 2 XR", note: "VITURE's second generation. Its raw stream is read on USB HID interface 0; turn on the experimental switch above. Its automatic axes are x left, y back, z up; Motion sensor can change them, their sensitivity and the mounting angle.") {
-                SettingsChip("Experimental")
+            SettingsRow("VITURE Pro 2 XR", note: "Works on a Mac: 3D and head tracking.") {
+                SettingsChip("Works", lit: true)
             }
             SettingsDivider()
-            SettingsRow("XREAL Air family and other VITURE models", note: "Head tracking with the experimental switch above. Untested on a Mac.") {
+            SettingsRow("XREAL Air family and other VITURE models", note: "Head tracking with the USB HID switch above. Untested on a Mac.") {
                 SettingsChip("Experimental")
             }
             SettingsDivider()

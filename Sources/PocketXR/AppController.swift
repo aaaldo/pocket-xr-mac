@@ -292,6 +292,7 @@ final class AppController: NSObject, NSMenuDelegate, AppActions {
         state.glassesKey = g?.key
         state.glassesFamily = g?.family
         state.glassesAxes = g?.axes ?? .aura
+        state.glassesHidWithoutSwitch = g?.hidTrackingWithoutSwitch ?? false
         let fovY = GlassesOptics.fovYDeg(glasses: g)
         state.glassesFovYDeg = fovY
         // Readability on from other glasses (or from before 0.5.18): its width follows these ones.
@@ -373,7 +374,7 @@ final class AppController: NSObject, NSMenuDelegate, AppActions {
     }
 
     private func startTracking(_ g: Glasses) {
-        let useHid = !g.networkImu && g.hidImu && store.s.hidTracking
+        let useHid = !g.networkImu && g.hidImu && (store.s.hidTracking || g.hidTrackingWithoutSwitch)
         guard g.trackingOnMac || useHid else {
             plog(g.hidImu
                 ? "head tracking: \(g.name) uses USB HID, which is an untested switch in Settings; the screens are shown flat"
@@ -583,7 +584,7 @@ final class AppController: NSObject, NSMenuDelegate, AppActions {
             let axesChanged = oldTuning.axes != newTuning.axes
             let gainsChanged = oldTuning.gains != newTuning.gains
             let mountChanged = oldTuning.mount != newTuning.mount
-            let hidChanged = old.hidTracking != new.hidTracking && !g.networkImu
+            let hidChanged = old.hidTracking != new.hidTracking && !g.networkImu && !g.hidTrackingWithoutSwitch
             if axesChanged {
                 plog("head tracking axes for \(g.name) (\(g.key)): \(newTuning.axes?.detail ?? "automatic, \(g.axes.label)")")
             }
@@ -1241,7 +1242,7 @@ final class AppController: NSObject, NSMenuDelegate, AppActions {
         if let line = hidDiagnostics() {
             tracking += ". Diagnostics: \(line)"
             plog("glasses report: hid imu: \(line)")
-        } else if state.imuHz == 0, glasses?.hidImu == true, !store.s.hidTracking {
+        } else if state.imuHz == 0, let g = glasses, g.hidImu, !store.s.hidTracking, !g.hidTrackingWithoutSwitch {
             tracking += ". USB HID head tracking is off in Settings"
         }
         let text = GlassesReport.text(

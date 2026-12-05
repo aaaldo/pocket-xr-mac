@@ -64,6 +64,8 @@ final class AppState: ObservableObject {
     @Published var glassesFamily: Glasses.Family?
     /// The glasses' automatic sensor axes (`Glasses.axes`), for the Motion sensor settings.
     @Published var glassesAxes: ImuAxisMap = .aura
+    /// The glasses start USB HID head tracking without the experimental switch (the VITURE Pro 2).
+    @Published var glassesHidWithoutSwitch = false
     /// The glasses' picture's height in degrees (GlassesOptics.fovYDeg), the Aura's with none plugged in: Readability's
     /// width comes from it.
     @Published var glassesFovYDeg = GlassesOptics.auraFovYDeg

@@ -8,7 +8,8 @@ Details: [docs/release-notes-0.5.19.md](docs/release-notes-0.5.19.md).
 
 - **VITURE Pro 2 support.** The Pro 2 (USB 35CA:1301) is VITURE's second generation beside the Beast, and its raw motion
   stream is the protocol Pocket XR already reads. It has one HID interface, 0, and is now named "VITURE Pro 2" in
-  Settings and in the Glasses report. Head tracking stays behind the experimental USB HID switch.
+  Settings and in the Glasses report. Its head tracking starts with the glasses, without the experimental USB HID
+  switch, which stays for the XREAL Air family and other VITURE models.
 - **Motion sensor settings** (Settings, Glasses), kept per model: map each app axis (right, up, back) to a sensor axis
   with a sign, and set a general sensitivity plus one for each axis (25% to 300%). Automatic uses the model's own
   layout. Changing the axes restarts head tracking so the bias is learnt again; a sensitivity change applies at once.
@@ -22,7 +23,7 @@ Details: [docs/release-notes-0.5.19.md](docs/release-notes-0.5.19.md).
   and roll. It uses the screen under the gaze, or the nearest one between screens.
 - The Pro 2 starts with x left, y back, z up, measured on the Pro 2; the custom map can correct that if another pair
   shows a different layout.
-- Compiled and the core checks pass. Not yet tried on a VITURE Pro 2 with Pocket XR for Mac.
+- Compiled, the core checks pass, and the Pro 2 has been tested on a Mac.
 
 ## 0.5.18
 

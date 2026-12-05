@@ -252,6 +252,8 @@ private func pro2ReportChecks() {
     check(lines.contains { $0.contains("VITURE Pro 2") }, "the report names the Pro 2")
     check(lines.contains { $0.contains("interface 0") }, "the report names its HID interface")
     check(lines.contains { $0.contains("x left, y back, z up") }, "the report names its automatic axes")
+    check(lines.contains { $0.contains("has been run with Pocket XR on a Mac") }, "the report says the Pro 2 has been run on a Mac")
+    check(!lines.contains { $0.contains("untested here") }, "the report does not call the Pro 2 untested")
 
     let custom = ImuTuning(axes: .one, sensitivity: 150, mountRollDeg: 2.5, mountPitchDeg: -8.5)
     let tuned = GlassesReport.modelLines(pro2, tuning: custom)
