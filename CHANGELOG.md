@@ -4,8 +4,14 @@ Earlier versions: docs/release-notes-0.3.0.md, -0.4.0.md and -0.4.1.md.
 
 ## 0.5.19
 
-Details: [docs/release-notes-0.5.19.md](docs/release-notes-0.5.19.md).
+Details: [docs/release-notes-0.5.19.md](docs/release-notes-0.5.19.md). From corvusmod's VITURE Luma Ultra report
+([#21](https://github.com/pocket-xr/pocket-xr-mac/issues/21)).
 
+- **VITURE glasses' cameras are found, the right way round.** A Luma Ultra's camera is 0C45:636B, its camera maker's
+  (Sonix) USB vendor with no glasses name, so Glasses camera never found it. Under USB camera it was taken as facing
+  the person and mirrored, so the right hand showed as the left. GlassesCamera now also knows VITURE's cameras by
+  vendor and product, as VITURE's SDK 2.4.3 does: 0C45:636B (Luma Pro, Luma Cyber, Luma Ultra) and 0C45:6368 (Beast).
+  Such a camera is the glasses camera and is not mirrored.
 - **VITURE Pro 2 support.** The Pro 2 (USB 35CA:1301) is VITURE's second generation beside the Beast, and its raw motion
   stream is the protocol Pocket XR already reads. It has one HID interface, 0, and is now named "VITURE Pro 2" in
   Settings and in the Glasses report. Its head tracking starts with the glasses, without the experimental USB HID
@@ -23,7 +29,8 @@ Details: [docs/release-notes-0.5.19.md](docs/release-notes-0.5.19.md).
   and roll. It uses the screen under the gaze, or the nearest one between screens.
 - The Pro 2 starts with x left, y back, z up, measured on the Pro 2; the custom map can correct that if another pair
   shows a different layout.
-- Compiled, the core checks pass, and the Pro 2 has been tested on a Mac.
+- Compiled and the core checks pass. The Pro 2 has been tested on a Mac; the cameras are not yet tried with VITURE
+  glasses.
 
 ## 0.5.18
 

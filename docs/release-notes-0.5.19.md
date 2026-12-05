@@ -1,5 +1,11 @@
 # Pocket XR for Mac 0.5.19
 
+- **VITURE glasses' cameras are found, the right way round.** A VITURE Luma Ultra's camera never showed up as
+  **Glasses camera**: it carries its camera maker's USB id, not VITURE's, and no glasses name. Picked as a USB camera
+  instead, it was treated like a webcam facing you and mirrored, so your right hand showed as the left. Pocket XR now
+  knows VITURE's cameras by their USB ids, as VITURE's own software does (the Luma Pro, Luma Cyber and Luma Ultra's, and
+  the Beast's), takes them as the glasses camera, and keeps the picture the right way round. Reported by corvusmod
+  ([#21](https://github.com/pocket-xr/pocket-xr-mac/issues/21)).
 - **VITURE Pro 2 XR Glasses are recognised as their own model.** The Pro 2 (USB 35CA:1301) is VITURE's second generation
   beside the Beast. Its raw motion stream is the protocol Pocket XR already reads, on its one HID interface, 0. The
   glasses are named "VITURE Pro 2" in Settings and in the Glasses report. **Head tracking starts with the glasses,
@@ -22,11 +28,17 @@
   or below the centre after recentring.
 - The VITURE Pro 2 starts with **x left, y back, z up**, measured on the Pro 2. The custom map is there to correct that
   if another pair shows a different layout.
+- For VITURE head tracking on other models, turn on **Head tracking for XREAL Air and other VITURE models (USB HID)**
+  in Settings. The Pro 2 starts its own.
+
+**Not yet tried with VITURE glasses' cameras.** Compiled on an Intel MacBook Air; the core checks pass, and the Pro 2
+has been tested on a Mac.
+
+Everything else is as in 0.5.18.
 
 ## Install
 
 Download `PocketXR-Mac-0.5.19.zip`, unzip it and move **Pocket XR** to Applications. One app for Intel and Apple
 Silicon, signed with a Developer ID and notarised by Apple.
 
-Pocket XR is a community project, not made by or affiliated with XREAL or VITURE. Showing this Mac on a phone is
-compatible with Moonlight. It is ported in part from Sunshine and Apollo (GPL-3.0), and uses ENet and nanors (MIT).
+Pocket XR is a community project, not made by or affiliated with XREAL or VITURE.
